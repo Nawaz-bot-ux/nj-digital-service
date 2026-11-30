@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NJ Digital Services Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(135deg, #172554, #101827);
+            padding: 40px 15px;
+            border-bottom: 2px solid gold;
+        }
+
+        h1, h2 {
+            color: gold;
+        }
+
+        .logo {
+            color: gold;
+            font-size: 42px;
+            font-weight: bold;
+            border: 3px solid gold;
+            border-radius: 50%;
+            width: 85px;
+            height: 85px;
+            line-height: 80px;
+            margin: auto;
+        }
+
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border: 1px solid #334155;
+            border-radius: 15px;
+        }
+
+        .icon {
+            font-size: 60px;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            background: gold;
+            color: #101827;
+            padding: 13px 25px;
+            margin: 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #172554;
+            padding: 20px;
+            border-top: 2px solid gold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NJ</div>
+    <h1>👑 NJ DIGITAL SERVICES</h1>
+    <p>Our Creative Portfolio</p>
+</header>
+
+<h2>Our Work</h2>
+
+<div class="portfolio">
+
+    <div class="card">
+        <div class="icon">💻</div>
+        <h3>Web Designing</h3>
+        <p>Modern and beautiful business websites.</p>
+        <a class="btn" href="web-designing.html">View Service</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Graphic Designing</h3>
+        <p>Creative logos, posters and banners.</p>
+        <a class="btn" href="graphic-designing.html">View Service</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎬</div>
+        <h3>Video Editing</h3>
+        <p>Professional videos and social media edits.</p>
+        <a class="btn" href="video-editing.html">View Service</a>
+    </div>
+
+</div>
+
+<a class="btn" href="index.html">← Back to Home</a>
+
+<footer>
+    <h3>👑 NJ Digital Services</h3>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
