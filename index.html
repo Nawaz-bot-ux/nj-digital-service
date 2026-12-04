@@ -144,7 +144,7 @@
             line-height: 1.7;
         }
 
-        /* Testimonials Section */
+        /* Testimonials */
         .testimonials {
             padding: 55px 20px;
             background: #0b1120;
@@ -187,6 +187,40 @@
             color: gold;
         }
 
+        /* FAQ Section */
+        .faq {
+            padding: 55px 20px;
+            background: #111827;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            color: gold;
+            padding: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .faq-item p {
+            color: #d1d5db;
+            padding: 0 20px 18px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
         footer {
             background: #172554;
             padding: 25px;
@@ -225,6 +259,7 @@
     <a href="#services">Services</a>
     <a href="portfolio.html">Portfolio</a>
     <a href="#testimonials">Reviews</a>
+    <a href="#faq">FAQ</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <a href="contact.html">Contact Us</a>
@@ -266,7 +301,6 @@
     </div>
 </section>
 
-<!-- Testimonials -->
 <section class="testimonials" id="testimonials">
     <h2>Customer Reviews</h2>
     <p>We value your feedback!</p>
@@ -294,6 +328,36 @@
     </div>
 </section>
 
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <p>Here are some answers to common questions.</p>
+
+    <div class="faq-container">
+
+        <details class="faq-item">
+            <summary>1. What services do you provide?</summary>
+            <p>We provide Web Designing, Graphic Designing and Video Editing services.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>2. How can I contact NJ Digital Services?</summary>
+            <p>You can contact us through our Contact Us page or WhatsApp button.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>3. Do you create business websites?</summary>
+            <p>Yes, we can help create modern and attractive business websites.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>4. How can I get a price estimate?</summary>
+            <p>Send us your project details through WhatsApp to discuss your requirements and an estimated price.</p>
+        </details>
+
+    </div>
+</section>
+
 <section id="about">
     <h2>About NJ Digital Services</h2>
     <p>Welcome to NJ Digital Services.</p>
@@ -306,7 +370,7 @@
 
     <a class="btn"
        href="https://wa.me/923068148948"
-       target="_blank">
+       target="_blank" rel="noopener noreferrer">
         Contact on WhatsApp
     </a>
 
@@ -324,7 +388,7 @@
 </footer>
 
 <a href="https://wa.me/923068148948?text=Hello%20NJ%20Digital%20Services"
-   target="_blank"
+   target="_blank" rel="noopener noreferrer"
    style="position:fixed; bottom:20px; right:20px;
    background:#25D366; color:white; padding:15px 20px;
    border-radius:30px; text-decoration:none;
