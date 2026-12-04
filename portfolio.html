@@ -46,7 +46,7 @@
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 20px;
             padding: 30px;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: auto;
         }
 
@@ -55,10 +55,99 @@
             padding: 25px;
             border: 1px solid #334155;
             border-radius: 15px;
+            transition: 0.3s;
         }
 
-        .icon {
-            font-size: 60px;
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: gold;
+        }
+
+        .sample {
+            height: 180px;
+            width: 100%;
+            border-radius: 12px;
+            margin: 15px auto;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Website sample */
+        .website-sample {
+            background: #101827;
+            border: 2px solid gold;
+            flex-direction: column;
+            padding: 12px;
+        }
+
+        .browser-bar {
+            width: 100%;
+            background: #334155;
+            padding: 7px;
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .website-title {
+            color: gold;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 12px;
+        }
+
+        .website-content {
+            background: #172554;
+            width: 90%;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+        }
+
+        /* Graphic design sample */
+        .graphic-sample {
+            background: linear-gradient(135deg, #172554, #0b1120);
+            border: 2px solid gold;
+            flex-direction: column;
+        }
+
+        .graphic-nj {
+            color: gold;
+            font-size: 55px;
+            font-weight: bold;
+            border: 3px solid gold;
+            border-radius: 50%;
+            width: 85px;
+            height: 85px;
+            line-height: 80px;
+        }
+
+        .graphic-text {
+            color: white;
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Video sample */
+        .video-sample {
+            background: linear-gradient(135deg, #172554, #334155);
+            border: 2px solid gold;
+            flex-direction: column;
+        }
+
+        .play-icon {
+            font-size: 65px;
+            color: gold;
+        }
+
+        .video-text {
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
         }
 
         p {
@@ -77,12 +166,8 @@
             font-weight: bold;
         }
 
-        .work-image {
-            width: 100%;
-            max-width: 250px;
-            border-radius: 12px;
-            margin: 15px auto;
-            display: block;
+        .btn:hover {
+            background: white;
         }
 
         footer {
@@ -102,28 +187,53 @@
 </header>
 
 <h2>Our Work</h2>
+<p>Explore our creative digital design samples.</p>
 
 <div class="portfolio">
 
+    <!-- Web Designing -->
     <div class="card">
-        <div class="icon">💻</div>
+
+        <div class="sample website-sample">
+            <div class="browser-bar">🌐 NJ Digital Website</div>
+            <div class="website-title">Welcome!</div>
+            <div class="website-content">
+                Modern Website Design
+            </div>
+        </div>
+
         <h3>Web Designing</h3>
         <p>Modern and beautiful business websites.</p>
         <a class="btn" href="web-designing.html">View Service</a>
+
     </div>
 
+    <!-- Graphic Designing -->
     <div class="card">
-        <img src="nj-logo.jpeg" alt="NJ Golden Logo" class="work-image">
+
+        <div class="sample graphic-sample">
+            <div class="graphic-nj">NJ</div>
+            <div class="graphic-text">CREATIVE DESIGNS</div>
+        </div>
+
         <h3>Graphic Designing</h3>
         <p>Creative logos, posters and banners.</p>
         <a class="btn" href="graphic-designing.html">View Service</a>
+
     </div>
 
+    <!-- Video Editing -->
     <div class="card">
-        <div class="icon">🎬</div>
+
+        <div class="sample video-sample">
+            <div class="play-icon">▶</div>
+            <div class="video-text">VIDEO EDITING</div>
+        </div>
+
         <h3>Video Editing</h3>
         <p>Professional videos and social media edits.</p>
         <a class="btn" href="video-editing.html">View Service</a>
+
     </div>
 
 </div>
