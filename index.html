@@ -18,12 +18,19 @@
             background: #0b1120;
             color: white;
             text-align: center;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
         }
 
         header {
             background: linear-gradient(135deg, #172554, #101827);
             padding: 25px 15px;
             border-bottom: 2px solid #d4af37;
+            animation: fadeIn 1s ease;
         }
 
         .logo {
@@ -37,31 +44,42 @@
             font-size: 38px;
             font-weight: bold;
             box-shadow: 0 0 20px #d4af37;
+            animation: logoGlow 3s ease-in-out infinite;
         }
 
         h1, h2 {
             color: gold;
         }
 
+        header h1 {
+            font-size: clamp(24px, 5vw, 36px);
+        }
+
         nav {
-            padding: 18px 10px;
+            padding: 18px 12px;
             background: #111827;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 18px;
         }
 
         nav a {
             color: gold;
             text-decoration: none;
-            margin: 12px;
             font-size: 16px;
             font-weight: bold;
+            padding: 7px 3px;
+            transition: color 0.3s, transform 0.3s;
         }
 
         nav a:hover {
             color: white;
+            transform: translateY(-3px);
         }
 
         .theme-toggle {
-            margin: 8px 12px;
             padding: 10px 16px;
             border: 2px solid gold;
             border-radius: 25px;
@@ -70,20 +88,30 @@
             font-weight: bold;
             cursor: pointer;
             font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.06);
+            background: white;
         }
 
         .hero {
             padding: 85px 20px;
             background: linear-gradient(135deg, #172554, #0b1120);
+            animation: fadeIn 1.2s ease;
         }
 
         .hero h2 {
-            font-size: 38px;
+            font-size: clamp(27px, 5vw, 38px);
+            animation: slideUp 1s ease;
         }
 
         .hero p {
             color: #d1d5db;
-            font-size: 19px;
+            font-size: clamp(16px, 2.5vw, 19px);
+            line-height: 1.6;
+            animation: slideUp 1.3s ease;
         }
 
         .btn {
@@ -100,32 +128,44 @@
 
         .btn:hover {
             background: white;
-            transform: scale(1.05);
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 5px 18px #d4af3780;
         }
 
-        .services {
+        .services,
+        .testimonials,
+        .pricing,
+        .faq {
             padding: 55px 20px;
         }
 
-        .service-container {
+        .service-container,
+        .testimonial-container,
+        .pricing-container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
+            align-items: stretch;
             gap: 22px;
             max-width: 1100px;
             margin: 30px auto;
         }
 
-        .service {
+        .service,
+        .testimonial,
+        .price-card {
             background: #1e293b;
             padding: 30px 20px;
             width: 290px;
+            max-width: 100%;
+            flex: 1 1 260px;
             border: 1px solid #334155;
             border-radius: 18px;
-            transition: 0.3s;
+            transition: 0.4s;
         }
 
-        .service:hover {
+        .service:hover,
+        .price-card:hover {
             transform: translateY(-8px);
             border-color: gold;
             box-shadow: 0 8px 25px #00000055;
@@ -133,6 +173,11 @@
 
         .service-icon {
             font-size: 55px;
+            transition: transform 0.4s;
+        }
+
+        .service:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
         }
 
         .service h3 a {
@@ -140,9 +185,11 @@
             text-decoration: none;
         }
 
-        .service p {
+        .service p,
+        .testimonial p,
+        .price-card p {
             color: #cbd5e1;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         #about, #contact {
@@ -156,27 +203,8 @@
             line-height: 1.7;
         }
 
-        .testimonials {
-            padding: 55px 20px;
-            background: #0b1120;
-        }
-
-        .testimonial-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 22px;
-            max-width: 1100px;
-            margin: 30px auto;
-        }
-
         .testimonial {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 18px;
             padding: 25px;
-            width: 290px;
-            transition: 0.3s;
         }
 
         .testimonial:hover {
@@ -189,17 +217,11 @@
             font-size: 24px;
         }
 
-        .testimonial p {
-            color: #cbd5e1;
-            line-height: 1.7;
-        }
-
         .testimonial h3 {
             color: gold;
         }
 
         .faq {
-            padding: 55px 20px;
             background: #111827;
         }
 
@@ -215,6 +237,11 @@
             border-radius: 12px;
             margin-bottom: 15px;
             overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .faq-item[open] {
+            border-color: gold;
         }
 
         .faq-item summary {
@@ -222,6 +249,7 @@
             padding: 20px;
             cursor: pointer;
             font-weight: bold;
+            line-height: 1.5;
         }
 
         .faq-item p {
@@ -232,36 +260,16 @@
         }
 
         .pricing {
-            padding: 55px 20px;
             background: #0b1120;
-        }
-
-        .pricing-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 22px;
-            max-width: 1100px;
-            margin: 30px auto;
-        }
-
-        .price-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 18px;
-            padding: 30px 20px;
-            width: 290px;
-            transition: 0.3s;
-        }
-
-        .price-card:hover {
-            border-color: gold;
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px #00000055;
         }
 
         .price-icon {
             font-size: 48px;
+            transition: transform 0.4s;
+        }
+
+        .price-card:hover .price-icon {
+            transform: scale(1.2);
         }
 
         .price-card h3 {
@@ -271,11 +279,6 @@
 
         .price-card h2 {
             font-size: 25px;
-        }
-
-        .price-card p {
-            color: #cbd5e1;
-            line-height: 1.8;
         }
 
         .price-note {
@@ -291,7 +294,87 @@
             color: #d1d5db;
         }
 
-        /* Light Mode Colors */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 999;
+            box-shadow: 0 3px 12px #00000055;
+            transition: transform 0.3s;
+            animation: whatsappPulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid gold;
+            outline-offset: 4px;
+        }
+
+        /* Animation Effects */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes logoGlow {
+            0%, 100% {
+                box-shadow: 0 0 12px #d4af37;
+            }
+            50% {
+                box-shadow: 0 0 28px #d4af37;
+            }
+        }
+
+        @keyframes whatsappPulse {
+            0%, 100% {
+                box-shadow: 0 3px 12px #00000055;
+            }
+            50% {
+                box-shadow: 0 3px 20px #25D366;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Light Mode */
 
         body.light-mode {
             background: #f4f6fb;
@@ -358,19 +441,166 @@
             border-color: #8a6500;
         }
 
+        /* Tablet Design */
+
+        @media (max-width: 900px) {
+            .hero {
+                padding: 65px 20px;
+            }
+
+            .services,
+            .testimonials,
+            .pricing,
+            .faq {
+                padding: 45px 18px;
+            }
+
+            .service-container,
+            .testimonial-container,
+            .pricing-container {
+                gap: 18px;
+            }
+        }
+
+        /* Mobile Design */
+
         @media (max-width: 600px) {
-            nav a {
-                display: inline-block;
-                margin: 8px;
+            header {
+                padding: 20px 12px;
+            }
+
+            .logo {
+                width: 72px;
+                height: 72px;
+                line-height: 72px;
+                font-size: 32px;
+            }
+
+            header p {
                 font-size: 14px;
             }
 
-            .hero h2 {
-                font-size: 27px;
+            nav {
+                padding: 15px 8px;
+                gap: 8px 12px;
             }
 
-            .service, .testimonial, .price-card {
-                width: 90%;
+            nav a {
+                font-size: 14px;
+                padding: 8px 4px;
+            }
+
+            .theme-toggle {
+                font-size: 13px;
+                padding: 10px 14px;
+            }
+
+            .hero {
+                padding: 55px 16px;
+            }
+
+            .hero h2 {
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .btn {
+                padding: 13px 20px;
+                font-size: 14px;
+            }
+
+            .services,
+            .testimonials,
+            .pricing,
+            .faq {
+                padding: 40px 14px;
+            }
+
+            .service,
+            .testimonial,
+            .price-card {
+                width: 100%;
+                max-width: 420px;
+                flex: 1 1 100%;
+                padding: 25px 18px;
+            }
+
+            .service-container,
+            .testimonial-container,
+            .pricing-container {
+                gap: 16px;
+                margin-top: 22px;
+            }
+
+            #about, #contact {
+                padding: 35px 16px;
+            }
+
+            .faq-container {
+                margin-top: 22px;
+            }
+
+            .faq-item summary {
+                padding: 16px;
+                font-size: 14px;
+            }
+
+            .faq-item p {
+                padding: 0 16px 16px;
+                font-size: 14px;
+            }
+
+            footer {
+                padding: 22px 12px;
+                font-size: 14px;
+            }
+
+            .whatsapp-float {
+                bottom: 12px;
+                right: 12px;
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            nav {
+                gap: 6px 9px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .theme-toggle {
+                font-size: 12px;
+                padding: 9px 12px;
+            }
+
+            .whatsapp-float {
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+        }
+
+        /* Respect reduced-motion settings */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
@@ -406,27 +636,27 @@
     <a class="btn" href="#services">Explore Our Services</a>
 </section>
 
-<section class="services" id="services">
+<section class="services reveal" id="services">
     <h2>Our Services</h2>
     <p>Creative solutions to help your ideas grow.</p>
 
     <div class="service-container">
 
-        <div class="service">
+        <div class="service reveal">
             <div class="service-icon">💻</div>
             <h3><a href="web-designing.html">Web Designing</a></h3>
             <p>We create beautiful and modern websites.</p>
             <a class="btn" href="web-designing.html">Learn More</a>
         </div>
 
-        <div class="service">
+        <div class="service reveal">
             <div class="service-icon">🎨</div>
             <h3><a href="graphic-designing.html">Graphic Designing</a></h3>
             <p>We create amazing logos, posters and banners.</p>
             <a class="btn" href="graphic-designing.html">Learn More</a>
         </div>
 
-        <div class="service">
+        <div class="service reveal">
             <div class="service-icon">🎬</div>
             <h3><a href="video-editing.html">Video Editing</a></h3>
             <p>We edit creative videos for social media and business.</p>
@@ -436,13 +666,13 @@
     </div>
 </section>
 
-<section class="pricing" id="pricing">
+<section class="pricing reveal" id="pricing">
     <h2>Our Pricing Plans</h2>
     <p>Choose a service and contact us for a price estimate.</p>
 
     <div class="pricing-container">
 
-        <div class="price-card">
+        <div class="price-card reveal">
             <div class="price-icon">💻</div>
             <h3>Web Designing</h3>
             <h2>Custom Price</h2>
@@ -458,7 +688,7 @@
             </a>
         </div>
 
-        <div class="price-card">
+        <div class="price-card reveal">
             <div class="price-icon">🎨</div>
             <h3>Graphic Designing</h3>
             <h2>Custom Price</h2>
@@ -474,7 +704,7 @@
             </a>
         </div>
 
-        <div class="price-card">
+        <div class="price-card reveal">
             <div class="price-icon">🎬</div>
             <h3>Video Editing</h3>
             <h2>Custom Price</h2>
@@ -497,25 +727,25 @@
     </p>
 </section>
 
-<section class="testimonials" id="testimonials">
+<section class="testimonials reveal" id="testimonials">
     <h2>Customer Reviews</h2>
     <p>We value your feedback!</p>
 
     <div class="testimonial-container">
 
-        <div class="testimonial">
+        <div class="testimonial reveal">
             <div class="stars">★★★★★</div>
             <p>"NJ Digital Services has a creative and professional design style."</p>
             <h3>Sample Review</h3>
         </div>
 
-        <div class="testimonial">
+        <div class="testimonial reveal">
             <div class="stars">★★★★★</div>
             <p>"The website design looks modern and easy to use."</p>
             <h3>Sample Review</h3>
         </div>
 
-        <div class="testimonial">
+        <div class="testimonial reveal">
             <div class="stars">★★★★★</div>
             <p>"Great attention to design and detail."</p>
             <h3>Sample Review</h3>
@@ -524,7 +754,7 @@
     </div>
 </section>
 
-<section class="faq" id="faq">
+<section class="faq reveal" id="faq">
     <h2>Frequently Asked Questions</h2>
     <p>Here are some answers to common questions.</p>
 
@@ -553,13 +783,13 @@
     </div>
 </section>
 
-<section id="about">
+<section class="reveal" id="about">
     <h2>About NJ Digital Services</h2>
     <p>Welcome to NJ Digital Services.</p>
     <p>We provide creative digital services to bring your ideas to life.</p>
 </section>
 
-<section id="contact">
+<section class="reveal" id="contact">
     <h2>Contact Us</h2>
     <p>Have a project idea? Get in touch with us!</p>
 
@@ -582,12 +812,9 @@
     <p>Thank you for visiting our website!</p>
 </footer>
 
-<a href="https://wa.me/923068148948?text=Hello%20NJ%20Digital%20Services"
-   target="_blank" rel="noopener noreferrer"
-   style="position:fixed; bottom:20px; right:20px;
-   background:#25D366; color:white; padding:15px 20px;
-   border-radius:30px; text-decoration:none;
-   font-weight:bold; z-index:999;">
+<a class="whatsapp-float"
+   href="https://wa.me/923068148948?text=Hello%20NJ%20Digital%20Services"
+   target="_blank" rel="noopener noreferrer">
    WhatsApp Us
 </a>
 
@@ -598,7 +825,34 @@
         const isLightMode = document.body.classList.contains("light-mode");
         const themeButton = document.getElementById("themeToggle");
 
-        themeButton.textContent = isLightMode ? "🌙 Dark Mode" : "☀️ Light Mode";
+        themeButton.textContent = isLightMode
+            ? "🌙 Dark Mode"
+            : "☀️ Light Mode";
+    }
+
+    // Animate sections and cards when they appear on screen
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(function(element) {
+            observer.observe(element);
+        });
+    } else {
+        revealElements.forEach(function(element) {
+            element.classList.add("visible");
+        });
     }
 </script>
 
