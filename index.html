@@ -187,7 +187,7 @@
             color: gold;
         }
 
-        /* FAQ Section */
+        /* FAQ */
         .faq {
             padding: 55px 20px;
             background: #111827;
@@ -221,6 +221,60 @@
             margin: 0;
         }
 
+        /* Pricing Plans */
+        .pricing {
+            padding: 55px 20px;
+            background: #0b1120;
+        }
+
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .price-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 18px;
+            padding: 30px 20px;
+            width: 290px;
+            transition: 0.3s;
+        }
+
+        .price-card:hover {
+            border-color: gold;
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px #00000055;
+        }
+
+        .price-icon {
+            font-size: 48px;
+        }
+
+        .price-card h3 {
+            color: gold;
+            font-size: 22px;
+        }
+
+        .price-card h2 {
+            font-size: 25px;
+        }
+
+        .price-card p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .price-note {
+            color: #d1d5db;
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
         footer {
             background: #172554;
             padding: 25px;
@@ -239,7 +293,7 @@
                 font-size: 27px;
             }
 
-            .service, .testimonial {
+            .service, .testimonial, .price-card {
                 width: 90%;
             }
         }
@@ -258,6 +312,7 @@
     <a href="#home">Home</a>
     <a href="#services">Services</a>
     <a href="portfolio.html">Portfolio</a>
+    <a href="#pricing">Pricing</a>
     <a href="#testimonials">Reviews</a>
     <a href="#faq">FAQ</a>
     <a href="#about">About</a>
@@ -301,6 +356,68 @@
     </div>
 </section>
 
+<!-- Pricing Plans -->
+<section class="pricing" id="pricing">
+    <h2>Our Pricing Plans</h2>
+    <p>Choose a service and contact us for a price estimate.</p>
+
+    <div class="pricing-container">
+
+        <div class="price-card">
+            <div class="price-icon">💻</div>
+            <h3>Web Designing</h3>
+            <h2>Custom Price</h2>
+            <p>
+                Modern Website Design<br>
+                Mobile-Friendly Layout<br>
+                Business Website
+            </p>
+            <a class="btn"
+               href="https://wa.me/923068148948?text=Hello%2C%20I%20want%20a%20website."
+               target="_blank" rel="noopener noreferrer">
+                Get a Quote
+            </a>
+        </div>
+
+        <div class="price-card">
+            <div class="price-icon">🎨</div>
+            <h3>Graphic Designing</h3>
+            <h2>Custom Price</h2>
+            <p>
+                Logo Design<br>
+                Posters and Banners<br>
+                Creative Graphics
+            </p>
+            <a class="btn"
+               href="https://wa.me/923068148948?text=Hello%2C%20I%20want%20graphic%20design."
+               target="_blank" rel="noopener noreferrer">
+                Get a Quote
+            </a>
+        </div>
+
+        <div class="price-card">
+            <div class="price-icon">🎬</div>
+            <h3>Video Editing</h3>
+            <h2>Custom Price</h2>
+            <p>
+                Social Media Videos<br>
+                Creative Video Editing<br>
+                Business Videos
+            </p>
+            <a class="btn"
+               href="https://wa.me/923068148948?text=Hello%2C%20I%20want%20video%20editing."
+               target="_blank" rel="noopener noreferrer">
+                Get a Quote
+            </a>
+        </div>
+
+    </div>
+
+    <p class="price-note">
+        Final prices are discussed according to project requirements.
+    </p>
+</section>
+
 <section class="testimonials" id="testimonials">
     <h2>Customer Reviews</h2>
     <p>We value your feedback!</p>
@@ -310,25 +427,24 @@
         <div class="testimonial">
             <div class="stars">★★★★★</div>
             <p>"NJ Digital Services has a creative and professional design style."</p>
-            <h3>Customer Review</h3>
+            <h3>Sample Review</h3>
         </div>
 
         <div class="testimonial">
             <div class="stars">★★★★★</div>
             <p>"The website design looks modern and easy to use."</p>
-            <h3>Customer Review</h3>
+            <h3>Sample Review</h3>
         </div>
 
         <div class="testimonial">
             <div class="stars">★★★★★</div>
             <p>"Great attention to design and detail."</p>
-            <h3>Customer Review</h3>
+            <h3>Sample Review</h3>
         </div>
 
     </div>
 </section>
 
-<!-- FAQ -->
 <section class="faq" id="faq">
     <h2>Frequently Asked Questions</h2>
     <p>Here are some answers to common questions.</p>
