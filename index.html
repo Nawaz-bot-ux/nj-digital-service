@@ -26,6 +26,75 @@
             height: auto;
         }
 
+        /* NJ WEBSITE LOADER */
+
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #0b1120;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page-loader.loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            width: 95px;
+            height: 95px;
+            line-height: 89px;
+            border: 3px solid gold;
+            border-radius: 50%;
+            color: gold;
+            font-size: 42px;
+            font-weight: bold;
+            box-shadow: 0 0 25px #d4af37;
+            animation: logoGlow 2s infinite;
+        }
+
+        .loader-title {
+            color: gold;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .loader-bar {
+            width: 160px;
+            height: 5px;
+            background: #334155;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loader-bar span {
+            display: block;
+            width: 40%;
+            height: 100%;
+            background: gold;
+            border-radius: 10px;
+            animation: loaderMove 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loaderMove {
+            0% {
+                transform: translateX(-120%);
+            }
+            100% {
+                transform: translateX(350%);
+            }
+        }
+
         header {
             background: linear-gradient(135deg, #172554, #101827);
             padding: 25px 15px;
@@ -602,11 +671,34 @@
                 opacity: 1;
                 transform: none;
             }
+
+            .page-loader,
+            .page-loader * {
+                animation: none !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
 
 <body>
+
+<!-- NJ LOADING SCREEN -->
+
+<div class="page-loader" id="pageLoader"
+     role="status" aria-label="Loading NJ Digital Services">
+
+    <div class="loader-logo">NJ</div>
+
+    <div class="loader-title">
+        NJ DIGITAL SERVICES
+    </div>
+
+    <div class="loader-bar">
+        <span></span>
+    </div>
+
+</div>
 
 <header>
     <div class="logo">NJ</div>
@@ -854,6 +946,24 @@
             element.classList.add("visible");
         });
     }
+
+    // Hide NJ loader when website finishes loading
+
+    function hidePageLoader() {
+        const loader = document.getElementById("pageLoader");
+
+        if (loader) {
+            loader.classList.add("loader-hidden");
+        }
+    }
+
+    window.addEventListener("load", function() {
+        setTimeout(hidePageLoader, 400);
+    }, { once: true });
+
+    // Safety fallback: loader will not stay on screen too long
+
+    setTimeout(hidePageLoader, 5000);
 </script>
 
 </body>
