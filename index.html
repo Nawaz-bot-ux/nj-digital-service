@@ -60,6 +60,18 @@
             color: white;
         }
 
+        .theme-toggle {
+            margin: 8px 12px;
+            padding: 10px 16px;
+            border: 2px solid gold;
+            border-radius: 25px;
+            background: gold;
+            color: #101827;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
         .hero {
             padding: 85px 20px;
             background: linear-gradient(135deg, #172554, #0b1120);
@@ -144,7 +156,6 @@
             line-height: 1.7;
         }
 
-        /* Testimonials */
         .testimonials {
             padding: 55px 20px;
             background: #0b1120;
@@ -187,7 +198,6 @@
             color: gold;
         }
 
-        /* FAQ */
         .faq {
             padding: 55px 20px;
             background: #111827;
@@ -221,7 +231,6 @@
             margin: 0;
         }
 
-        /* Pricing Plans */
         .pricing {
             padding: 55px 20px;
             background: #0b1120;
@@ -282,6 +291,73 @@
             color: #d1d5db;
         }
 
+        /* Light Mode Colors */
+
+        body.light-mode {
+            background: #f4f6fb;
+            color: #172033;
+        }
+
+        body.light-mode header {
+            background: linear-gradient(135deg, #dbeafe, #f8fafc);
+        }
+
+        body.light-mode nav,
+        body.light-mode #about,
+        body.light-mode #contact,
+        body.light-mode .faq {
+            background: #e2e8f0;
+        }
+
+        body.light-mode .hero {
+            background: linear-gradient(135deg, #dbeafe, #f4f6fb);
+        }
+
+        body.light-mode .hero p,
+        body.light-mode #about p,
+        body.light-mode #contact p,
+        body.light-mode .price-note {
+            color: #334155;
+        }
+
+        body.light-mode .testimonials,
+        body.light-mode .pricing {
+            background: #f4f6fb;
+        }
+
+        body.light-mode .service,
+        body.light-mode .testimonial,
+        body.light-mode .price-card,
+        body.light-mode .faq-item {
+            background: white;
+            border-color: #cbd5e1;
+        }
+
+        body.light-mode .service p,
+        body.light-mode .testimonial p,
+        body.light-mode .price-card p,
+        body.light-mode .faq-item p {
+            color: #475569;
+        }
+
+        body.light-mode nav a {
+            color: #8a6500;
+        }
+
+        body.light-mode nav a:hover {
+            color: #172033;
+        }
+
+        body.light-mode footer {
+            background: #dbeafe;
+            color: #334155;
+        }
+
+        body.light-mode .logo {
+            color: #8a6500;
+            border-color: #8a6500;
+        }
+
         @media (max-width: 600px) {
             nav a {
                 display: inline-block;
@@ -318,6 +394,10 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <a href="contact.html">Contact Us</a>
+
+    <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()">
+        ☀️ Light Mode
+    </button>
 </nav>
 
 <section class="hero" id="home">
@@ -356,7 +436,6 @@
     </div>
 </section>
 
-<!-- Pricing Plans -->
 <section class="pricing" id="pricing">
     <h2>Our Pricing Plans</h2>
     <p>Choose a service and contact us for a price estimate.</p>
@@ -511,6 +590,17 @@
    font-weight:bold; z-index:999;">
    WhatsApp Us
 </a>
+
+<script>
+    function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+
+        const isLightMode = document.body.classList.contains("light-mode");
+        const themeButton = document.getElementById("themeToggle");
+
+        themeButton.textContent = isLightMode ? "🌙 Dark Mode" : "☀️ Light Mode";
+    }
+</script>
 
 </body>
 </html>
